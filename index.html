@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do List Futuristik</title>
+    <link href="https://fonts.googleapis.com/css?family=Orbitron:700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #232526 0%, #00fff7 100%);
+            min-height: 100vh;
+            margin: 0;
+            font-family: 'Orbitron', Arial, sans-serif;
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+        }
+        .container {
+            background: rgba(35,37,38,0.85);
+            margin-top: 48px;
+            padding: 32px 28px;
+            border-radius: 20px;
+            box-shadow: 0 0 32px #ff00cc88, 0 0 64px #00fff788;
+            max-width: 400px;
+            width: 90vw;
+        }
+        h1 {
+            text-align: center;
+            font-size: 2.2rem;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            text-shadow: 0 0 16px #00fff7, 0 0 32px #ff00cc;
+        }
+        input, button {
+            font-family: 'Orbitron', Arial, sans-serif;
+            font-size: 1rem;
+            border-radius: 8px;
+            border: none;
+            padding: 10px;
+            margin: 6px 0;
+        }
+        input {
+            width: 70%;
+            margin-right: 6px;
+        }
+        button {
+            background: linear-gradient(90deg, #00fff7 0%, #ff00cc 100%);
+            color: #232526;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 0 12px #ff00cc44;
+            transition: background 0.2s, color 0.2s;
+        }
+        button:hover {
+            background: linear-gradient(90deg, #ff00cc 0%, #00fff7 100%);
+            color: #fff;
+        }
+        ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        li {
+            background: linear-gradient(90deg, #00fff7 0%, #ff00cc 100%);
+            color: #232526;
+            margin-bottom: 12px;
+            padding: 12px 18px;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            box-shadow: 0 0 12px #ff00cc44;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        li.done {
+            text-decoration: line-through;
+            opacity: 0.6;
+        }
+        .del-btn {
+            background: #ff00cc;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            padding: 6px 12px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            margin-left: 12px;
+        }
+        .del-btn:hover {
+            background: #00fff7;
+            color: #232526;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>To-Do List Futuristik</h1>
+        <input type="text" id="taskInput" placeholder="Tambah tugas...">
+        <button onclick="addTask()">Tambah</button>
+        <ul id="taskList"></ul>
+    </div>
+    <script>
+        function addTask() {
+            const input = document.getElementById('taskInput');
+            const val = input.value.trim();
+            if (!val) return;
+            const ul = document.getElementById('taskList');
+            const li = document.createElement('li');
+            li.innerHTML = val + '<button class="del-btn" onclick="delTask(this)">Hapus</button>';
+            li.onclick = function(e) {
+                if (e.target.className !== 'del-btn') li.classList.toggle('done');
+            };
+            ul.appendChild(li);
+            input.value = '';
+        }
+        function delTask(btn) {
+            btn.parentElement.remove();
+        }
+    </script>
+</body>
+</html>
+</body>
+</html>
